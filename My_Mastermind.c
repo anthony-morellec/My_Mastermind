@@ -26,26 +26,28 @@ int main(int ac, char **av) {
         if (av[0 + nb_param][0] == '-') {
             switch (av[0 + nb_param][1]) {
                 case 'c':
-                    if (av[1 + nb_param][code_length] != 0 ) {
+                    if (av[1 + nb_param][code_length] != 0 || not_number_or_dup(av[1 + nb_param], code_length) != 1) {
                         printf("Invalid code. please retry.\n");
                         return 0;
                     }
                     else {
-                        if (not_number_or_dup(av[1 + nb_param], code_length) != 1) {
-                            printf("Invalid code. please retry.\n");
-                            return 0;
+                        for (int code_index = 0; code_index < code_length; code_index++) {
+                            code[code_index] = av[1 + nb_param][code_index];
                         }
-                        else {
-                            for (int code_index = 0; code_index < code_length; code_index++) {
-                                code[code_index] = av[1 + nb_param][code_index];
-                            }
-                            code_created = 1;
-                        }
+                        code_created = 1;
                     }
                     break;
 
                 case 't':
-                    max_round = atoi(av[1 + nb_param]);
+                    for (int t_index = 0; av[1 + nb_param][t_index] != 0; t_index++) {
+                        if (av[1 + nb_param][t_index] >= '0' && av[1 + nb_param][t_index] <= '8') {
+                            max_round = atoi(av[1 + nb_param]);
+                        }
+                        else {
+                            printf("Invalid numbers. please retry.\n");
+                            return 0;
+                        }
+                    }
                     break;
 
                 default:
